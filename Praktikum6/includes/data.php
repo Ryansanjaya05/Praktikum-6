@@ -1,7 +1,7 @@
 <?php
 
 // Nama toko (dipakai di header)
-$namaToko = "Toko Praktikum";
+$namaToko = "Toko Penyuka Tomboy";
 
 // Data pengguna: password disimpan dalam bentuk hash, bukan teks asli.
 // Akun latihan: admin / rahasia123  dan  ayu / Pembeli123 (P huruf besar)
