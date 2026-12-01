@@ -1,9 +1,7 @@
 <?php
-// ============================================
-// HALAMAN NOTA (wajib login)
-// Dibuka lewat redirect (GET) setelah checkout, sehingga me-refresh halaman
-// ini tidak mengulang transaksi.
-// ============================================
+
+// HALAMAN NOTA 
+
 require_once __DIR__ . '/includes/awal.php';
 
 wajibLogin();
