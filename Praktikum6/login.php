@@ -1,10 +1,10 @@
 <?php
-// ============================================
+
 // HALAMAN LOGIN
-// ============================================
+
 require_once __DIR__ . '/includes/awal.php';
 
-// Sudah login? Tidak perlu membuka halaman ini lagi.
+
 if (isset($_SESSION["pengguna"])) {
     pindahKe("index.php");
 }
@@ -12,7 +12,7 @@ if (isset($_SESSION["pengguna"])) {
 $judulHalaman = "Login";
 $error        = "";
 
-// Isi otomatis dari cookie "ingat username" (jika pernah dicentang)
+
 $username = $_COOKIE["ingat_username"] ?? "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $akun     = $pengguna[$username] ?? null;
 
     if ($akun !== null && password_verify($password, $akun["password"])) {
-        // Ganti ID session setelah login untuk mencegah session fixation
+
         session_regenerate_id(true);
 
         $_SESSION["pengguna"] = [
@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ];
         $_SESSION["aktivitas_terakhir"] = time();
 
-        // Simpan cookie 30 hari, atau hapus jika tidak dicentang
+  
         if (isset($_POST["ingat"])) {
             setcookie("ingat_username", $username, time() + 60 * 60 * 24 * 30, "/");
         } else {
@@ -39,11 +39,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         aturFlash("Selamat datang, " . $akun["nama"] . "!");
 
-        // Kembali ke halaman yang tadi ingin dibuka (atau katalog jika tidak ada)
+     
         pindahKe(ambilTujuan());
     }
 
-    // Pesan sengaja dibuat umum: jangan beri tahu bagian mana yang salah
+   
     $error = "Username atau password salah.";
 }
 
@@ -73,4 +73,4 @@ require __DIR__ . '/includes/header.php';
     </form>
 </div>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
