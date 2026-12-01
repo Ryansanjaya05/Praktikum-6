@@ -1,21 +1,16 @@
 <?php
-// ============================================
-// PROSES KERANJANG: file ini tidak menampilkan apa pun.
-// Setelah memproses data, pengguna dialihkan (Post/Redirect/Get).
-// ============================================
+
 require_once __DIR__ . '/includes/awal.php';
 
 wajibLogin();
 
-// Menerapkan jumlah yang diketik pengguna: $input berbentuk kode => jumlah.
-// Jumlah BOLEH melebihi stok (stok baru dicek saat checkout). Yang ditolak
-// hanya yang bukan bilangan bulat atau negatif. Mengembalikan daftar pesan galat.
+
 function terapkanJumlah(array &$keranjang, array $input, array $produk): array
 {
     $galat = [];
     foreach ($input as $k => $nilai) {
         if (!isset($keranjang[$k]) || !isset($produk[$k])) {
-            continue;   // abaikan kode yang tidak ada di keranjang
+            continue;   
         }
         $jumlah = filter_var($nilai, FILTER_VALIDATE_INT);
 
@@ -37,15 +32,15 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 $aksi = $_POST["aksi"] ?? "";
 $kode = $_POST["kode"] ?? "";
 
-// Kode produk harus benar-benar ada (kecuali aksi yang tidak memakai kode)
+
 if (!in_array($aksi, ["kosongkan", "checkout", "perbarui"], true) && !isset($produk[$kode])) {
     aturFlash("Produk tidak ditemukan.", "gagal");
     pindahKe("keranjang.php");
 }
 
-// Keranjang berbentuk: kode produk => jumlah
+
 $keranjang   = $_SESSION["keranjang"] ?? [];
-$halamanTuju = "keranjang.php";   // halaman tujuan setelah proses selesai
+$halamanTuju = "keranjang.php";   
 
 switch ($aksi) {
     case "tambah":
@@ -60,7 +55,7 @@ switch ($aksi) {
         break;
 
     case "perbarui":
-        // Semua kolom jumlah di keranjang dikirim sekaligus: jumlah[kode]
+        
         $galat = terapkanJumlah($keranjang, (array) ($_POST["jumlah"] ?? []), $produk);
 
         if (count($galat) > 0) {
@@ -83,8 +78,7 @@ switch ($aksi) {
         break;
 
     case "checkout":
-        // Terapkan dulu angka yang sedang tertulis di kolom jumlah, supaya
-        // checkout memakai angka terbaru walaupun tombol Perbarui belum diklik.
+       
         $galat = terapkanJumlah($keranjang, (array) ($_POST["jumlah"] ?? []), $produk);
         if (count($galat) > 0) {
             aturFlash(implode(" ", $galat), "gagal");
@@ -96,8 +90,7 @@ switch ($aksi) {
             break;
         }
 
-        // Cek stok semua item. Jika ada yang kurang, checkout dibatalkan dan
-        // daftar produk bermasalah disimpan untuk ditampilkan sebagai pop-up.
+       
         $kurang = [];
         foreach ($keranjang as $k => $jml) {
             if ($jml > $produk[$k]["stok"]) {
@@ -110,10 +103,10 @@ switch ($aksi) {
         }
         if (count($kurang) > 0) {
             $_SESSION["popup_stok"] = $kurang;
-            break;   // keranjang tidak berubah, kembali ke keranjang.php
+            break;   
         }
 
-        // Susun nota (harga dicatat saat ini agar nota tidak berubah di kemudian hari)
+     
         $baris        = [];
         $totalBelanja = 0;
         foreach ($keranjang as $k => $jml) {
@@ -140,8 +133,8 @@ switch ($aksi) {
             "bayar"    => $totalBelanja - $potongan,
         ];
 
-        $keranjang = [];                 // kosongkan keranjang
-        $halamanTuju = "nota.php";       // PRG: tampilkan nota lewat redirect (GET)
+        $keranjang = [];                 
+        $halamanTuju = "nota.php";       
         break;
 }
 
