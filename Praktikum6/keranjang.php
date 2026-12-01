@@ -1,7 +1,7 @@
 <?php
-// ============================================
-// HALAMAN KERANJANG (wajib login)
-// ============================================
+
+// HALAMAN KERANJANG 
+
 require_once __DIR__ . '/includes/awal.php';
 
 wajibLogin();
@@ -12,7 +12,7 @@ $halamanAktif = "keranjang.php";
 $keranjang    = $_SESSION["keranjang"] ?? [];
 $totalBelanja = 0;
 
-// Buang item keranjang yang kodenya sudah tidak ada di data produk
+
 foreach ($keranjang as $kode => $jumlah) {
     if (!isset($produk[$kode])) {
         unset($keranjang[$kode]);
@@ -24,7 +24,7 @@ foreach ($keranjang as $kode => $jumlah) {
     $totalBelanja += hargaSetelahDiskon($produk[$kode]["harga"], $produk[$kode]["diskon"]) * $jumlah;
 }
 
-// Pop-up "stok tidak cukup" dari checkout yang gagal (sekali tampil)
+
 $popupStok = $_SESSION["popup_stok"] ?? null;
 unset($_SESSION["popup_stok"]);
 
@@ -119,7 +119,7 @@ require __DIR__ . '/includes/header.php';
             </div>
         </form>
 
-        <!-- Formulir kecil untuk Hapus dan Kosongkan (tidak boleh bersarang di dalam form utama) -->
+
         <?php foreach ($keranjang as $kode => $jumlah): ?>
             <form id="hapus-<?= e($kode) ?>" action="keranjang-aksi.php" method="post">
                 <input type="hidden" name="aksi" value="hapus">
